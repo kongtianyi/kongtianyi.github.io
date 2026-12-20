@@ -2,6 +2,7 @@
   const desk = document.querySelector('.desk');
   const part = selector => desk.querySelector(selector);
   const pet = part('.pet-cat');
+  const meow = part('.cat-voice');
   const cat = part('#tabby');
   const back = part('.back');
   const tail = part('.tail');
@@ -92,6 +93,8 @@
   let response;
   pet.addEventListener('click', () => {
     wake();
+    // Only a deliberate tap should make a sound. Let the current meow finish.
+    if (meow?.paused) meow.play().catch(() => {});
     desk.setAttribute('data-pet', '');
     clearTimeout(response);
     response = setTimeout(() => desk.removeAttribute('data-pet'), reduced.matches ? 1300 : 2750);
