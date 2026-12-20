@@ -240,8 +240,8 @@ dialog input::placeholder { color: var(--muted); }
 }
 @media (max-width: 600px) {
   .wrap,.reading { width: calc(100% - 40px); }
-  .topbar { gap: 4vw; padding: 13px 0; }
-  .identity { font-size: 16px; gap: 4px; max-width: 20%; }
+  .topbar { gap: 3vw; padding: 13px 0; }
+  .identity { font-size: 16px; gap: 4px; max-width: max(20%, 6.5em); }
   .menu { flex: 1; justify-content: space-between; gap: 0; font-size: 14px; }
   .menu a { padding: 6px 0; }
   .tools button { width: 32px; }
@@ -271,11 +271,16 @@ dialog input::placeholder { color: var(--muted); }
   dialog { padding: 15px 18px; }
   #finder { margin-top: 6svh; }
 }
-@media (max-width: 360px) {
-  .wrap,.reading { width: calc(100% - 32px); }
-  .topbar { gap: 3vw; }
+@media (max-width: 380px) {
   .identity img { width: 24px; height: 20px; }
   .menu { font-size: 13px; }
   .tools button { width: 29px; }
+}
+@media (max-width: 360px) {
+  .wrap,.reading { width: calc(100% - 32px); }
   #excerpts::before { display: none; }
+}
+@media (max-width: 345px) {
+  .topbar { flex-wrap: wrap; row-gap: 0; }
+  .menu { order: 1; flex-basis: 100%; }
 }

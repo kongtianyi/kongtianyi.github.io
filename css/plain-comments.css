@@ -1,0 +1,77 @@
+.pc-heading,
+.pc-heading h2,
+.pc-toolbar,
+.pc-target,
+.pc-list header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pc-heading { justify-content: space-between; margin-bottom: 16px; }
+.pc-heading h2 { font-size: 21px; }
+.pc-heading h2 svg:not(.symbols) { stroke: none; }
+.pc-heading p, .pc-count, .pc-message, .pc-list header {
+  color: var(--muted);
+  font-size: 13px;
+}
+.pc-editor {
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 0 16px;
+}
+.pc-editor:focus-within { border-color: var(--accent); }
+.pc-editor :is(input, textarea) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  min-width: 0;
+  outline: none;
+}
+.pc-editor :is(input, textarea)::placeholder { color: var(--muted); opacity: 1; }
+.pc-editor textarea {
+  display: block;
+  width: 100%;
+  min-height: 108px;
+  resize: vertical;
+  padding: 12px 0;
+}
+.pc-toolbar { border-top: 1px solid var(--rule); padding: 10px 0; }
+.pc-toolbar input { flex: 1; }
+.pc-count, .pc-list time { font-family: var(--mono); white-space: nowrap; }
+.pc-editor button[type=submit] {
+  padding: 6px 16px;
+  border-radius: 4px;
+  color: var(--paper);
+  background: var(--link);
+  font-size: 14px;
+  font-weight: 600;
+}
+.pc-editor button[type=submit]:enabled:hover { background: var(--ink); }
+.pc-editor button:disabled, .pc-more:disabled { cursor: default; opacity: .6; }
+.pc-target, .pc-status, .pc-more, .pc-author {
+  font-size: 14px;
+  color: var(--link);
+}
+.pc-target { justify-content: space-between; padding-top: 10px; overflow-wrap: anywhere; }
+.pc-cancel { color: var(--muted); flex: none; }
+.pc-status:not(:empty) { margin-top: 10px; overflow-wrap: anywhere; }
+.pc-message:not(:empty), .pc-more { margin: 18px auto 0; text-align: center; }
+.pc-more { display: block; }
+.pc-list { list-style: none; margin: 0; padding: 0; overflow-wrap: anywhere; }
+.pc-list li { padding: 18px 0; border-bottom: 1px solid var(--rule); }
+.pc-list header { flex-wrap: wrap; row-gap: 0; }
+.pc-list bdi { color: var(--ink); font-size: 16px; font-weight: 600; }
+.pc-author { font-size: 12px; font-weight: 600; }
+.pc-list time { margin-left: auto; }
+.pc-reply { color: var(--link); padding: 4px 0; }
+.pc-list p { white-space: pre-wrap; margin-top: 5px; }
+.pc-reply:hover, .pc-cancel:hover, .pc-more:hover { text-decoration: underline; }
+@media (max-width: 600px) {
+  .pc-heading h2 { font-size: 19px; gap: 7px; }
+  .pc-heading p, .pc-count, .pc-list header { font-size: 12px; }
+  .pc-editor { padding: 0 10px; }
+  .pc-toolbar { gap: 6px; }
+  .pc-editor button[type=submit] { padding-inline: 10px; }
+  .pc-list header { column-gap: 8px; }
+}
