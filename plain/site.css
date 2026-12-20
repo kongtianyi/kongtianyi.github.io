@@ -46,7 +46,7 @@ button,summary { cursor: pointer; }
 a:hover,button:hover,summary:hover { color: var(--link); }
 a:focus-visible,button:focus-visible,summary:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 .symbols { position: absolute; }
-svg:not(.symbols) { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+svg:not(.symbols,.desk-art) { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .skip:not(:focus),.sr-only { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 .wrap,.reading { width: min(1000px, 88%); margin-inline: auto; }
 .reading { max-width: 750px; }
@@ -85,7 +85,77 @@ svg:not(.symbols) { width: 20px; height: 20px; fill: none; stroke: currentColor;
   margin-left: .12em;
 }
 .intro p { margin: 14px 0 20px; font-size: clamp(16px,1.55vw,19px); letter-spacing: .04em; color: var(--muted); }
-.desk { display: block; width: 43.5%; height: auto; }
+.desk { position: relative; width: 43.5%; }
+.desk-art { display: block; width: 100%; height: auto; overflow: visible; }
+.pet-cat {
+  position: absolute;
+  left: 28%;
+  top: 0;
+  width: 43%;
+  height: 37%;
+  border-radius: 8px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.desk:is([data-awake],[data-peek]) .dream, .desk[data-stretch] #tabby { display: none; }
+.desk[data-pet] .prompt { display: none; }
+.desk[data-stretch] .stretch, .desk[data-pet] :is(.purr,.meow) { display: inline; }
+.desk[data-paused] .desk-art * { animation-play-state: paused; }
+@media (prefers-reduced-motion: no-preference) {
+  .intro h1::after, .terminal-caret { animation: caret 1.24s step-end infinite; }
+  .dream path { animation: doze 3.8s steps(4) infinite; }
+  .dream path + path { animation-delay: -2s; }
+  .steam path { animation: steam 3.6s steps(5) -1s infinite; }
+  .steam path + path { animation-delay: -2.6s; animation-duration: 3.1s; }
+  .glint { animation: glint 4.8s step-end infinite; }
+  .glint + .glint { animation-delay: -2.2s; }
+  .desk[data-pet] .purr { animation: purr 1.45s steps(6) both; }
+  .desk[data-pet] .meow path:nth-child(n+2):not(.terminal-caret) { animation: type-letter .12s step-end backwards; }
+  .desk[data-pet] .meow path:nth-child(3) { animation-delay: .13s; }
+  .desk[data-pet] .meow path:nth-child(4) { animation-delay: .26s; }
+  .desk[data-pet] .meow path:nth-child(5) { animation-delay: .39s; }
+  .desk[data-pet] .meow .terminal-caret { opacity: 0; animation-delay: .51s; }
+}
+@keyframes type-letter { from { opacity: 0; } to { opacity: 1; } }
+@keyframes caret { 0%, 100% { opacity: 1; } 58% { opacity: 0; } }
+@keyframes doze {
+  0% { opacity: 0; transform: translate(1px, 2px); }
+  16%, 67% { opacity: 1; }
+  92%, 100% { opacity: 0; transform: translate(-3px, -2px); }
+}
+@keyframes steam {
+  0% { opacity: 0; transform: translate(0, 2px); }
+  30%, 50% { opacity: 1; }
+  100% { opacity: 0; transform: translate(2px, -8px); }
+}
+@keyframes glint { 0%, 90%, 96% { opacity: 1; } 85%, 94% { opacity: .28; } }
+@keyframes purr {
+  0% { opacity: 0; transform: translateY(5px); }
+  15%, 70% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-7px); }
+}
+
+/* Native hotspots keep selection, scrolling and keyboard focus independent of JS. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  html { cursor: url("cursor.svg") 1 1, auto; }
+  :is(a[href], button:enabled, summary, label, input[type=checkbox]) { cursor: url("pointer.svg") 11 1, pointer; }
+  :is(input:not([type=checkbox]),textarea,[contenteditable],.prose,pre) { cursor: text; }
+}
+.pixel-pop {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  width: 3px;
+  height: 3px;
+  margin: -1px 0 0 -1px;
+  color: var(--accent);
+  animation: pixel-pop .38s steps(5) forwards;
+}
+@keyframes pixel-pop {
+  from { box-shadow: -4px -4px, 3px -6px #f2a038, 6px 2px, -5px 4px #f2a038; }
+  54% { opacity: 1; }
+  to { box-shadow: -19px -15px, 9px -26px #f2a038, 24px -2px, -16px 16px #f2a038; opacity: 0; }
+}
 .contacts { gap: 18px; }
 .contacts a { height: 36px; }
 .contacts svg:not(.symbols) { width: 22px; height: 22px; }

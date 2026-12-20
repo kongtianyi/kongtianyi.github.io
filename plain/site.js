@@ -127,4 +127,18 @@
       if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
     });
   }
+
+  // A single short pixel burst, with no pointer tracking or animation loop.
+  const clicks = matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
+  document.addEventListener('click', event => {
+    if (!clicks.matches || !event.detail || event.target.closest('input, textarea, label, .prose, .pet-cat, dialog, [contenteditable]')) return;
+    if (window.getSelection()?.isCollapsed === false) return;
+    const pop = document.createElement('span');
+    pop.className = 'pixel-pop';
+    pop.setAttribute('aria-hidden', 'true');
+    pop.style.left = event.clientX + 'px';
+    pop.style.top = event.clientY + 'px';
+    document.body.append(pop);
+    setTimeout(() => pop.remove(), 420);
+  });
 })();
