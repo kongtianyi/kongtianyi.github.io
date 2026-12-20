@@ -27,9 +27,14 @@
       <textarea name="body" rows="3" required maxlength="2000" aria-label="留言内容"
         aria-describedby="pc-hint" placeholder="留两句话吧……"></textarea>
       <input name="website" type="text" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="pc-toolbar">
+      <div class="pc-fields">
         <input name="nickname" type="text" maxlength="24" autocomplete="nickname"
           aria-label="昵称（选填，默认过客）" placeholder="昵称（选填）">
+        <input name="email" type="email" maxlength="254" autocomplete="email" inputmode="email"
+          aria-label="邮箱（选填，默认仅博主可见）" placeholder="邮箱（选填，默认仅博主可见）">
+      </div>
+      <div class="pc-toolbar">
+        <label class="pc-visibility"><input type="checkbox" name="emailPublic">公开我的邮箱</label>
         <span class="pc-count" aria-hidden="true"></span>
         <button type="submit">发表留言</button>
       </div>
@@ -41,7 +46,7 @@
 
   const $ = selector => root.querySelector(selector);
   const form = $('form');
-  const { body, nickname, website } = form.elements;
+  const { body, nickname, email, emailPublic, website } = form.elements;
   const send = $('button[type="submit"]');
   const status = $('.pc-status');
   const target = $('.pc-target');
@@ -54,7 +59,7 @@
 
   if (!enabled) {
     $('#pc-hint').textContent = offline ? '离线预览，无法收发留言。' : '留言暂未开放。';
-    body.disabled = nickname.disabled = send.disabled = true;
+    body.disabled = nickname.disabled = email.disabled = emailPublic.disabled = send.disabled = true;
     return;
   }
 
@@ -99,6 +104,10 @@
   }
   body.addEventListener('input', updateCount);
   nickname.addEventListener('input', () => { status.textContent = ''; });
+  email.addEventListener('input', () => {
+    status.textContent = '';
+    if (!email.value.trim()) emailPublic.checked = false;
+  });
   cancel.addEventListener('click', () => {
     replyTo(null);
     status.textContent = '';
@@ -120,20 +129,30 @@
       return;
     }
 
-    send.disabled = cancel.disabled = body.readOnly = nickname.readOnly = true;
+    if (emailPublic.checked && !email.value.trim()) {
+      status.textContent = '请先填写要公开的邮箱。';
+      email.focus();
+      return;
+    }
+    send.disabled = cancel.disabled = emailPublic.disabled = body.readOnly = nickname.readOnly = email.readOnly = true;
     status.textContent = '正在提交……';
     try {
-      const result = await request({ thread, nickname: name, body: text, parentId, website: website.value });
+      const result = await request({
+        thread, nickname: name, body: text, parentId, website: website.value,
+        email: email.value.trim(), emailPublic: emailPublic.checked
+      });
       if (result.error) {
         status.textContent = result.error;
         return;
       }
       body.value = '';
+      email.value = '';
+      emailPublic.checked = false;
       replyTo(null);
       updateCount();
       status.textContent = '留言已收到，审核通过后就会显示。';
     } finally {
-      send.disabled = cancel.disabled = body.readOnly = nickname.readOnly = false;
+      send.disabled = cancel.disabled = emailPublic.disabled = body.readOnly = nickname.readOnly = email.readOnly = false;
     }
   });
 
@@ -152,6 +171,13 @@
       badge.className = 'pc-author';
       badge.textContent = '博主';
       head.append(badge);
+    }
+    if (comment.email) {
+      const mail = document.createElement('a');
+      mail.href = 'mailto:' + encodeURIComponent(comment.email).replace('%40', '@');
+      mail.textContent = comment.email;
+      mail.className = 'pc-email';
+      head.append(mail);
     }
     if (comment.replyTo) {
       const context = document.createElement('span');
