@@ -61,7 +61,8 @@
       </button>
     </div>
   </header>
-  <main id="content"><article class="reading inner" data-section="技术">
+  <main id="content">
+<article class="reading inner" data-section="技术">
   <header class="post-heading">
     <div>
       <h1>Linux下C语言进程间消息队列通信</h1>
@@ -82,7 +83,29 @@
       <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%83%8C%E6%99%AF"><span class="toc-text">背景</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%8E%AF%E5%A2%83"><span class="toc-text">环境</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%B3%E4%BA%8E%E8%BF%9B%E7%A8%8B%E9%80%9A%E4%BF%A1"><span class="toc-text">关于进程通信</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%87%BD%E6%95%B0%E4%BB%8B%E7%BB%8D"><span class="toc-text">函数介绍</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#msgget"><span class="toc-text">msgget</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%A4%B4%E6%96%87%E4%BB%B6"><span class="toc-text">头文件</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%87%BD%E6%95%B0%E5%8E%9F%E5%9E%8B"><span class="toc-text">函数原型</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%87%BD%E6%95%B0%E6%8F%8F%E8%BF%B0"><span class="toc-text">函数描述</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%8F%82%E6%95%B0%EF%BC%9A"><span class="toc-text">参数：</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%BF%94%E5%9B%9E%E5%80%BC%EF%BC%9A"><span class="toc-text">返回值：</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#msgsnd"><span class="toc-text">msgsnd</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%A4%B4%E6%96%87%E4%BB%B6-1"><span class="toc-text">头文件</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%87%BD%E6%95%B0%E5%8E%9F%E5%9E%8B-1"><span class="toc-text">函数原型</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%87%BD%E6%95%B0%E6%8F%8F%E8%BF%B0-1"><span class="toc-text">函数描述</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%8F%82%E6%95%B0%E8%AF%B4%E6%98%8E%EF%BC%9A"><span class="toc-text">参数说明：</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#msgrcv"><span class="toc-text">msgrcv</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%A4%B4%E6%96%87%E4%BB%B6-2"><span class="toc-text">头文件</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%87%BD%E6%95%B0%E5%AE%9A%E4%B9%89"><span class="toc-text">函数定义</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%87%BD%E6%95%B0%E6%8F%8F%E8%BF%B0-2"><span class="toc-text">函数描述</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%8F%82%E6%95%B0%EF%BC%9A-1"><span class="toc-text">参数：</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%BF%94%E5%9B%9E%E5%80%BC%EF%BC%9A-1"><span class="toc-text">返回值：</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#msgctl"><span class="toc-text">msgctl</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%A4%B4%E6%96%87%E4%BB%B6-3"><span class="toc-text">头文件</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%87%BD%E6%95%B0%E5%AE%9A%E4%B9%89-1"><span class="toc-text">函数定义</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%87%BD%E6%95%B0%E6%8F%8F%E8%BF%B0-3"><span class="toc-text">函数描述</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%8F%82%E6%95%B0"><span class="toc-text">参数</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%BF%94%E5%9B%9E%E5%80%BC%EF%BC%9A-2"><span class="toc-text">返回值：</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%9E%E7%8E%B0%E4%BB%A3%E7%A0%81"><span class="toc-text">实现代码</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8F%91%E9%80%81%E7%AB%AFsend-c"><span class="toc-text">发送端send.c</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8E%A5%E6%94%B6%E7%AB%AFrecieve-c"><span class="toc-text">接收端recieve.c</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%BF%90%E8%A1%8C%E7%BB%93%E6%9E%9C"><span class="toc-text">运行结果</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99"><span class="toc-text">参考资料</span></a></li></ol>
     </details>
   
-  <div class="prose"><h2 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h2><p>操作系统课程习作。</p>
+  <div class="post-body">
+    
+      <link rel="stylesheet" href="/plain/gallery.css">
+<dialog class="photo-viewer" aria-label="查看大图">
+  <header>
+    <output aria-live="polite"></output>
+    <button type="button" aria-label="关闭大图" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </header>
+  <img alt="">
+  <footer>
+    <button type="button" aria-label="上一张" data-step="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg>
+    </button>
+    <p></p>
+    <button type="button" aria-label="下一张" data-step="1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg>
+    </button>
+  </footer>
+</dialog>
+<script src="/plain/gallery.js" data-single defer></script>
+
+    
+    <div class="prose"><h2 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h2><p>操作系统课程习作。</p>
 <h2 id="环境"><a href="#环境" class="headerlink" title="环境"></a>环境</h2><p>Ubuntu16.04 LTS<br>gcc version 5.4.0</p>
 <span id="more"></span>
 
@@ -198,6 +221,7 @@
 <h2 id="运行结果"><a href="#运行结果" class="headerlink" title="运行结果"></a>运行结果</h2><p><img src="/../../../../../image/C/msgqueue.png" alt="图一"></p>
 <h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><p><a target="_blank" rel="noopener" href="http://lobert.iteye.com/blog/1743256">http://lobert.iteye.com/blog/1743256</a><br><a target="_blank" rel="noopener" href="http://blog.csdn.net/piaojun_pj/article/details/5943736">http://blog.csdn.net/piaojun_pj&#x2F;article&#x2F;details&#x2F;5943736</a></p>
 </div>
+  </div>
   <footer class="post-end">
     <div class="post-actions">
       <div class="hashtags">

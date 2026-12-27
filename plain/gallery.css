@@ -1,0 +1,60 @@
+.prose .photo { display: block; max-width: 100%; margin-inline: auto; line-height: 1; cursor: zoom-in; }
+.prose .photo img { margin: 0 auto; }
+.prose .photo-group { display: grid; grid-template-columns: minmax(0,1fr); }
+.prose .photo-group, .prose .photo-row { gap: 10px; }
+.photo-row { display: flex; align-items: start; }
+.photo-row > * { flex: var(--ratio, 1) 1 0px; min-width: 0; }
+.photo-row > :only-child { flex-grow: 1; }
+.photo-row > .named-photo:not(:only-child) .photo { width: 100%; }
+.photo-row > :not(:only-child) img { width: 100%; aspect-ratio: auto var(--ratio, 1); }
+.named-photo figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+html:has(.photo-viewer[open]) { overflow: hidden; }
+.photo-viewer {
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  color: #fff;
+  background: #151517;
+}
+.photo-viewer[open] { display: grid; grid-template: auto minmax(0,1fr) auto / minmax(0,1fr); }
+.photo-viewer header, .photo-viewer footer { display: flex; align-items: center; gap: 12px; }
+.photo-viewer header { justify-content: space-between; padding: max(6px,env(safe-area-inset-top)) 14px 6px 24px; }
+.photo-viewer output { font: 14px var(--mono); }
+.photo-viewer img { width: 100%; height: 100%; min-height: 0; object-fit: contain; cursor: zoom-out; touch-action: pan-y pinch-zoom; }
+.photo-viewer footer { justify-content: center; padding: 12px 12px max(12px,env(safe-area-inset-bottom)); }
+.photo-viewer p {
+  flex: 0 1 480px;
+  min-width: 0;
+  max-height: 20dvh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  text-align: center;
+  font-size: 14px;
+}
+.photo-viewer button {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 1px solid #ffffff40;
+  border-radius: 50%;
+}
+.photo-viewer button:hover { color: #fff; background: #ffffff24; }
+.photo-viewer button:focus-visible { outline-color: white; }
+
+@media (max-width: 600px) {
+  .prose .photo-group, .prose .photo-row { gap: 6px; }
+  .named-photo figcaption { margin-top: 6px; font-size: 13px; }
+}

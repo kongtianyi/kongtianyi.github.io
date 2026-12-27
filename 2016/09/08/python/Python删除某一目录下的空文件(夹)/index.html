@@ -61,7 +61,8 @@
       </button>
     </div>
   </header>
-  <main id="content"><article class="reading inner" data-section="技术">
+  <main id="content">
+<article class="reading inner" data-section="技术">
   <header class="post-heading">
     <div>
       <h1>Python删除某一目录下的空文件(夹)</h1>
@@ -82,11 +83,34 @@
       <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%94%A8%E9%80%94"><span class="toc-text">用途</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BB%A3%E7%A0%81"><span class="toc-text">代码</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%89%A7%E8%A1%8C%E7%A4%BA%E4%BE%8B"><span class="toc-text">执行示例</span></a></li></ol>
     </details>
   
-  <div class="prose"><h3 id="用途"><a href="#用途" class="headerlink" title="用途"></a>用途</h3><p>输入文件夹路径，将此文件夹下所有的空文件夹和空文件删除，算是文件操作的一个习作吧。我拿它做什么就不广而告之了。</p>
+  <div class="post-body">
+    
+      <link rel="stylesheet" href="/plain/gallery.css">
+<dialog class="photo-viewer" aria-label="查看大图">
+  <header>
+    <output aria-live="polite"></output>
+    <button type="button" aria-label="关闭大图" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </header>
+  <img alt="">
+  <footer>
+    <button type="button" aria-label="上一张" data-step="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg>
+    </button>
+    <p></p>
+    <button type="button" aria-label="下一张" data-step="1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg>
+    </button>
+  </footer>
+</dialog>
+<script src="/plain/gallery.js" data-single defer></script>
+
+    
+    <div class="prose"><h3 id="用途"><a href="#用途" class="headerlink" title="用途"></a>用途</h3><p>输入文件夹路径，将此文件夹下所有的空文件夹和空文件删除，算是文件操作的一个习作吧。我拿它做什么就不广而告之了。</p>
 <h3 id="代码"><a href="#代码" class="headerlink" title="代码"></a>代码</h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># coding: utf-8</span></span><br><span class="line"><span class="keyword">import</span> os  <span class="comment"># 引入文件操作库</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">CEF</span>(<span class="params">path</span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">    CLean empty files, 清理空文件夹和空文件</span></span><br><span class="line"><span class="string">    :param path: 文件路径，检查此文件路径下的子文件</span></span><br><span class="line"><span class="string">    :return: None</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    files = os.<span class="title function_ invoke__">listdir</span>(path)  <span class="comment"># 获取路径下的子文件(夹)列表</span></span><br><span class="line">    <span class="keyword">for</span> file <span class="keyword">in</span> files:</span><br><span class="line">        <span class="built_in">print</span> <span class="string">&#x27;Traversal at&#x27;</span>, file</span><br><span class="line">        <span class="keyword">if</span> os.<span class="property">path</span>.<span class="title function_ invoke__">isdir</span>(file):  <span class="comment"># 如果是文件夹</span></span><br><span class="line">            <span class="keyword">if</span> <span class="keyword">not</span> os.<span class="title function_ invoke__">listdir</span>(file):  <span class="comment"># 如果子文件为空</span></span><br><span class="line">                os.<span class="title function_ invoke__">rmdir</span>(file)  <span class="comment"># 删除这个空文件夹</span></span><br><span class="line">        <span class="keyword">elif</span> os.<span class="property">path</span>.<span class="title function_ invoke__">isfile</span>(file):  <span class="comment"># 如果是文件</span></span><br><span class="line">            <span class="keyword">if</span> os.<span class="property">path</span>.<span class="title function_ invoke__">getsize</span>(file) == <span class="number">0</span>:  <span class="comment"># 文件大小为0</span></span><br><span class="line">                os.<span class="title function_ invoke__">remove</span>(file)  <span class="comment"># 删除这个文件</span></span><br><span class="line">    <span class="built_in">print</span> path, <span class="string">&#x27;Dispose over!&#x27;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:  <span class="comment"># 执行本文件则执行下述代码</span></span><br><span class="line">    path = raw_input(<span class="string">&quot;Please input the files path:&quot;</span>)  <span class="comment"># 输入路径</span></span><br><span class="line">    CEF(path)</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 
 <h3 id="执行示例"><a href="#执行示例" class="headerlink" title="执行示例"></a>执行示例</h3><p><img src="/../../../../../image/CEF/1.png" alt="图一"><br><img src="/../../../../../image/CEF/2.png" alt="图二"></p>
 </div>
+  </div>
   <footer class="post-end">
     <div class="post-actions">
       <div class="hashtags">

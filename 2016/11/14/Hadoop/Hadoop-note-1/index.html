@@ -61,7 +61,8 @@
       </button>
     </div>
   </header>
-  <main id="content"><article class="reading inner" data-section="技术">
+  <main id="content">
+<article class="reading inner" data-section="技术">
   <header class="post-heading">
     <div>
       <h1>Hadoop学习笔记(一)——HDFS</h1>
@@ -82,7 +83,29 @@
       <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9FHDFS"><span class="toc-text">文件系统HDFS</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%AE%BE%E8%AE%A1%E6%9E%B6%E6%9E%84"><span class="toc-text">设计架构</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="toc-text">基本概念</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84"><span class="toc-text">体系结构</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E7%AE%A1%E7%90%86%E4%B8%8E%E5%AE%B9%E9%94%99"><span class="toc-text">数据管理与容错</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%BF%83%E8%B7%B3%E6%A3%80%E6%B5%8B"><span class="toc-text">心跳检测</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BA%8C%E7%BA%A7NameNode"><span class="toc-text">二级NameNode</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%87%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%B5%81%E7%A8%8B"><span class="toc-text">文件读取流程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%87%E4%BB%B6%E5%86%99%E5%85%A5%E6%B5%81%E7%A8%8B"><span class="toc-text">文件写入流程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#HDFS%E7%89%B9%E7%82%B9"><span class="toc-text">HDFS特点</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%80%82%E7%94%A8%E6%80%A7%E5%92%8C%E5%B1%80%E9%99%90%E6%80%A7"><span class="toc-text">适用性和局限性</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#HDFS%E4%BD%BF%E7%94%A8"><span class="toc-text">HDFS使用</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%89%93%E5%8D%B0HDFS%E5%86%85%E6%96%87%E4%BB%B6%E5%A4%B9"><span class="toc-text">打印HDFS内文件夹</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%88%9B%E5%BB%BA%E7%9B%AE%E5%BD%95"><span class="toc-text">创建目录</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%8A%8A%E6%9C%AC%E5%9C%B0%E6%96%87%E4%BB%B6%E6%8F%90%E4%BA%A4%E5%88%B0HDFS"><span class="toc-text">把本地文件提交到HDFS</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%8A%8AHDFS%E5%86%85%E7%9A%84%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD"><span class="toc-text">把HDFS内的文件下载</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%9F%A5%E7%9C%8BHDFS%E5%BD%93%E5%89%8D%E4%BF%A1%E6%81%AF"><span class="toc-text">查看HDFS当前信息</span></a></li></ol></li></ol></li></ol>
     </details>
   
-  <div class="prose"><h2 id="文件系统HDFS"><a href="#文件系统HDFS" class="headerlink" title="文件系统HDFS"></a>文件系统HDFS</h2><h3 id="设计架构"><a href="#设计架构" class="headerlink" title="设计架构"></a>设计架构</h3><h4 id="基本概念"><a href="#基本概念" class="headerlink" title="基本概念"></a>基本概念</h4><ul>
+  <div class="post-body">
+    
+      <link rel="stylesheet" href="/plain/gallery.css">
+<dialog class="photo-viewer" aria-label="查看大图">
+  <header>
+    <output aria-live="polite"></output>
+    <button type="button" aria-label="关闭大图" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </header>
+  <img alt="">
+  <footer>
+    <button type="button" aria-label="上一张" data-step="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg>
+    </button>
+    <p></p>
+    <button type="button" aria-label="下一张" data-step="1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg>
+    </button>
+  </footer>
+</dialog>
+<script src="/plain/gallery.js" data-single defer></script>
+
+    
+    <div class="prose"><h2 id="文件系统HDFS"><a href="#文件系统HDFS" class="headerlink" title="文件系统HDFS"></a>文件系统HDFS</h2><h3 id="设计架构"><a href="#设计架构" class="headerlink" title="设计架构"></a>设计架构</h3><h4 id="基本概念"><a href="#基本概念" class="headerlink" title="基本概念"></a>基本概念</h4><ul>
 <li>块(Block)</li>
 <li>NameNode</li>
 <li>DataNode</li>
@@ -139,6 +162,7 @@
 
 <h4 id="查看HDFS当前信息"><a href="#查看HDFS当前信息" class="headerlink" title="查看HDFS当前信息"></a>查看HDFS当前信息</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">hadoop dfsadmin -report</span><br></pre></td></tr></table></figure>
 </div>
+  </div>
   <footer class="post-end">
     <div class="post-actions">
       <div class="hashtags">

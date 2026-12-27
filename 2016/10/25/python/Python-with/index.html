@@ -61,7 +61,8 @@
       </button>
     </div>
   </header>
-  <main id="content"><article class="reading inner" data-section="技术">
+  <main id="content">
+<article class="reading inner" data-section="技术">
   <header class="post-heading">
     <div>
       <h1>@contextmanager-Python实现with结构的好方法</h1>
@@ -82,7 +83,9 @@
       <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81with%E7%BB%93%E6%9E%84"><span class="toc-text">常见with结构</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%80%E8%88%AC%E5%AE%9E%E7%8E%B0%E6%96%B9%E6%B3%95"><span class="toc-text">一般实现方法</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#contextmanager%E6%96%B9%E6%B3%95"><span class="toc-text">@contextmanager方法</span></a></li></ol>
     </details>
   
-  <div class="prose"><h1 id="常见with结构"><a href="#常见with结构" class="headerlink" title="常见with结构"></a>常见with结构</h1><p>常见的with结构是在进行文件操作时，比如</p>
+  <div class="post-body">
+    
+    <div class="prose"><h1 id="常见with结构"><a href="#常见with结构" class="headerlink" title="常见with结构"></a>常见with结构</h1><p>常见的with结构是在进行文件操作时，比如</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 中规中矩的写法</span></span><br><span class="line">f = <span class="built_in">open</span>(<span class="string">&quot;test.txt&quot;</span>, <span class="string">&quot;w&quot;</span>)</span><br><span class="line">f.<span class="title function_ invoke__">write</span>(<span class="string">&quot;hello world!&quot;</span>)</span><br><span class="line">f.<span class="title function_ invoke__">close</span>()</span><br><span class="line"></span><br><span class="line"><span class="comment"># 采用with结构</span></span><br><span class="line"><span class="keyword">with</span> <span class="built_in">open</span>(<span class="string">&quot;test.txt&quot;</span>, <span class="string">&quot;w&quot;</span>) <span class="keyword">as</span> f:</span><br><span class="line">  f.<span class="title function_ invoke__">write</span>(<span class="string">&quot;hello world!&quot;</span>)</span><br></pre></td></tr></table></figure>
 
 <p>这个结构的好处，一个是简洁，一个是当我们对文件操作的逻辑很长的时候，不会因为忘了关闭文件而造成不必要的错误。类似的，当我们在某些时候不希望遗忘一些重要的语句的时候，可以自己封装个with结构，比如关闭数据库链接等情况。</p>
@@ -98,6 +101,7 @@
 <p>通过注释我们可以看到，我们可以通过给一个try…finally…结构的函数头部加上@contextmanager就可以通过with…as…结构来调用它了，这样try块中yield的数据被as出来，finally块中的数据在with..as..块结束的时候被执行。</p>
 <p>这样写出来的代码是不是感觉很nice？</p>
 </div>
+  </div>
   <footer class="post-end">
     <div class="post-actions">
       <div class="hashtags">

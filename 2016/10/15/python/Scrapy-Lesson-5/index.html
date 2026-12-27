@@ -61,7 +61,8 @@
       </button>
     </div>
   </header>
-  <main id="content"><article class="reading inner" data-section="技术">
+  <main id="content">
+<article class="reading inner" data-section="技术">
   <header class="post-heading">
     <div>
       <h1>Scrapy定向爬虫教程(五)——保持登陆状态</h1>
@@ -82,7 +83,29 @@
       <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A3%B0%E6%98%8E"><span class="toc-text">声明</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E8%8A%82%E5%86%85%E5%AE%B9"><span class="toc-text">本节内容</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8E%9F%E7%90%86"><span class="toc-text">原理</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%89%8D%E6%8F%90"><span class="toc-text">前提</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%8E%B7%E5%8F%96cookie"><span class="toc-text">获取cookie</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8A%8Acookie%E8%BD%AC%E5%8C%96%E6%A0%BC%E5%BC%8F"><span class="toc-text">把cookie转化格式</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%99scrapy%E9%85%8D%E7%BD%AEcookie"><span class="toc-text">给scrapy配置cookie</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%8F%E7%BB%93"><span class="toc-text">小结</span></a></li></ol>
     </details>
   
-  <div class="prose"><h2 id="声明"><a href="#声明" class="headerlink" title="声明"></a>声明</h2><p>本教程为原创教程，转载请注明出处<a target="_blank" rel="noopener" href="http://kongtianyi.cn/2016/10/15/python/Scrapy-Lesson-5/">http://kongtianyi.cn/2016/10/15/python/Scrapy-Lesson-5/</a></p>
+  <div class="post-body">
+    
+      <link rel="stylesheet" href="/plain/gallery.css">
+<dialog class="photo-viewer" aria-label="查看大图">
+  <header>
+    <output aria-live="polite"></output>
+    <button type="button" aria-label="关闭大图" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </header>
+  <img alt="">
+  <footer>
+    <button type="button" aria-label="上一张" data-step="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg>
+    </button>
+    <p></p>
+    <button type="button" aria-label="下一张" data-step="1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg>
+    </button>
+  </footer>
+</dialog>
+<script src="/plain/gallery.js" data-single defer></script>
+
+    
+    <div class="prose"><h2 id="声明"><a href="#声明" class="headerlink" title="声明"></a>声明</h2><p>本教程为原创教程，转载请注明出处<a target="_blank" rel="noopener" href="http://kongtianyi.cn/2016/10/15/python/Scrapy-Lesson-5/">http://kongtianyi.cn/2016/10/15/python/Scrapy-Lesson-5/</a></p>
 <h2 id="本节内容"><a href="#本节内容" class="headerlink" title="本节内容"></a>本节内容</h2><p>在访问网站的时候，我们经常遇到有些页面必须用户登录才能访问。这个时候我们之前写的傻傻的爬虫就被ban在门外了。所以本节，我们给爬虫配置cookie，使得爬虫能保持用户已登录的状态，达到获得那些需登录才能访问的页面的目的。</p>
 <p>由于本节只是单纯的想保持一下登陆状态，所以就不写复杂的获取页面了，还是像本教程的第一部分一样，下载个网站主页验证一下就ok了。本节<a target="_blank" rel="noopener" href="https://github.com/kongtianyi/heartsong/tree/useCookie">github戳此处</a>。</p>
 <span id="more"></span>
@@ -121,6 +144,7 @@
 <p><img src="http://img.blog.csdn.net/20161015121420229" alt="这里写图片描述"></p>
 <h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><p>本节介绍了cookie的获取方法和如何给scrapy设置cookie，下节我会介绍如果带着登陆状态去回复主题帖。</p>
 </div>
+  </div>
   <footer class="post-end">
     <div class="post-actions">
       <div class="hashtags">

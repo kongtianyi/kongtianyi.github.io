@@ -61,7 +61,8 @@
       </button>
     </div>
   </header>
-  <main id="content"><article class="reading inner" data-section="技术">
+  <main id="content">
+<article class="reading inner" data-section="技术">
   <header class="post-heading">
     <div>
       <h1>爬虫爬到含空格的url的处理办法</h1>
@@ -82,7 +83,9 @@
       <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0"><span class="toc-text">问题描述</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%BB%93%E8%AE%BA"><span class="toc-text">结论</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E8%A7%A3%E5%86%B3%E8%BF%87%E7%A8%8B"><span class="toc-text">解决过程</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%90%AF%E7%A4%BA"><span class="toc-text">启示</span></a></li></ol>
     </details>
   
-  <div class="prose"><p>道友问我的一个问题，之前确实没遇见过，在此记录一下。</p>
+  <div class="post-body">
+    
+    <div class="prose"><p>道友问我的一个问题，之前确实没遇见过，在此记录一下。</p>
 <h1 id="问题描述"><a href="#问题描述" class="headerlink" title="问题描述"></a>问题描述</h1><p>在某网站主页提取url进行迭代，爬虫请求主页时没有问题，返回正常，但是在访问在主页提取到的url时出现了400状态码(400 Bad Request)。</p>
 <span id="more"></span>
 
@@ -101,6 +104,7 @@
 <p>问题解决。</p>
 <h1 id="启示"><a href="#启示" class="headerlink" title="启示"></a>启示</h1><p>以后做爬虫，对于不可预测的不规律的请求，在发请求之前先把url进行url编码，以免出现这种错误。</p>
 </div>
+  </div>
   <footer class="post-end">
     <div class="post-actions">
       <div class="hashtags">

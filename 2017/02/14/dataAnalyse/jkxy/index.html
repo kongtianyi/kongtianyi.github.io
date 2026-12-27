@@ -61,7 +61,8 @@
       </button>
     </div>
   </header>
-  <main id="content"><article class="reading inner" data-section="技术">
+  <main id="content">
+<article class="reading inner" data-section="技术">
   <header class="post-heading">
     <div>
       <h1>探究在线课程时长与观看人数的关系——以极客学院为例</h1>
@@ -82,7 +83,29 @@
       <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E8%83%8C%E6%99%AF"><span class="toc-text">背景</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E6%94%B6%E9%9B%86"><span class="toc-text">数据收集</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%BC%80%E5%A7%8B%E5%88%86%E6%9E%90"><span class="toc-text">开始分析</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%88%86%E6%9E%90%E4%B8%80"><span class="toc-text">分析一</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%88%86%E6%9E%90%E4%BA%8C"><span class="toc-text">分析二</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%BB%93%E8%AE%BA"><span class="toc-text">结论</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%90%8E%E8%AE%B0"><span class="toc-text">后记</span></a></li></ol>
     </details>
   
-  <div class="prose"><h1 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h1><p>看网络课程是假期充电的好方法，遇到一节短短的干货网络课，真是让人受益匪浅、回味无穷。但不知大家有没有类似的感受，当你在线上课程平台看到一个感兴趣的课程，并迫不及待的点进去一探究竟时，巨长的课程时长让你的热情瞬间下降了一半。就算仍然饶有兴致的开始了学习，中途可能就打哈哈流泪进而放弃了，下次再看到课程时间过长的，直接pass！是不是就我自己有这个毛病呢？闲来无事，用数据分析的方法来对这个问题一探究竟。我选择了个人比较青睐的线上教育平台——<a target="_blank" rel="noopener" href="http://www.jikexueyuan.com/">极客学院</a>作为分析对象。</p>
+  <div class="post-body">
+    
+      <link rel="stylesheet" href="/plain/gallery.css">
+<dialog class="photo-viewer" aria-label="查看大图">
+  <header>
+    <output aria-live="polite"></output>
+    <button type="button" aria-label="关闭大图" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </header>
+  <img alt="">
+  <footer>
+    <button type="button" aria-label="上一张" data-step="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg>
+    </button>
+    <p></p>
+    <button type="button" aria-label="下一张" data-step="1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg>
+    </button>
+  </footer>
+</dialog>
+<script src="/plain/gallery.js" data-single defer></script>
+
+    
+    <div class="prose"><h1 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h1><p>看网络课程是假期充电的好方法，遇到一节短短的干货网络课，真是让人受益匪浅、回味无穷。但不知大家有没有类似的感受，当你在线上课程平台看到一个感兴趣的课程，并迫不及待的点进去一探究竟时，巨长的课程时长让你的热情瞬间下降了一半。就算仍然饶有兴致的开始了学习，中途可能就打哈哈流泪进而放弃了，下次再看到课程时间过长的，直接pass！是不是就我自己有这个毛病呢？闲来无事，用数据分析的方法来对这个问题一探究竟。我选择了个人比较青睐的线上教育平台——<a target="_blank" rel="noopener" href="http://www.jikexueyuan.com/">极客学院</a>作为分析对象。</p>
 <p>这篇文章只谈分析过程和分析结果，不想粘代码了，完整项目已扔至github-&gt;<a target="_blank" rel="noopener" href="https://github.com/kongtianyi/jkxy-data-analyse">jkxy-data-analyse</a></p>
 <span id="more"></span>
 <hr>
@@ -117,6 +140,7 @@
 <p>这个故事告诉我们，如果我们以后要开网络课的话，最好把一小节的时间控制在7分钟左右，天，我这个抠脚菜鸡在想什么~</p>
 <p>最后鸣谢极客学院、慕课网、CSDN等网上教育平台给我们提供了丰富多彩的课程，祝他们越办越好，鸡年大吉！</p>
 </div>
+  </div>
   <footer class="post-end">
     <div class="post-actions">
       <div class="hashtags">

@@ -61,7 +61,8 @@
       </button>
     </div>
   </header>
-  <main id="content"><article class="reading inner" data-section="技术">
+  <main id="content">
+<article class="reading inner" data-section="技术">
   <header class="post-heading">
     <div>
       <h1>Scrapy: AttributeError: &#39;list&#39; object has no attribute &#39;iteritems&#39;</h1>
@@ -82,7 +83,9 @@
       <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%8E%AF%E5%A2%83"><span class="toc-text">环境</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%97%AE%E9%A2%98%E8%83%8C%E6%99%AF"><span class="toc-text">问题背景</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%A7%E7%94%9F%E5%8E%9F%E5%9B%A0"><span class="toc-text">产生原因</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99"><span class="toc-text">参考资料</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Ubuntu%E4%B8%8BScrapy1-1-x%E7%89%88%E6%9C%AC%E4%B8%8B%E8%BD%BD"><span class="toc-text">Ubuntu下Scrapy1.1.x版本下载</span></a></li></ol>
     </details>
   
-  <div class="prose"><h3 id="环境"><a href="#环境" class="headerlink" title="环境"></a>环境</h3><p>Ubuntu16.04<br>Ubuntu14.04</p>
+  <div class="post-body">
+    
+    <div class="prose"><h3 id="环境"><a href="#环境" class="headerlink" title="环境"></a>环境</h3><p>Ubuntu16.04<br>Ubuntu14.04</p>
 <h3 id="问题背景"><a href="#问题背景" class="headerlink" title="问题背景"></a>问题背景</h3><p>在学习Scrapy的过程中，跟着极客学院的课程模仿着写了一个爬取dz模板网站的爬虫，在本地运行的好好的，但是拷贝到服务器上就GG了，报了如题目所示的错误。</p>
 <h3 id="产生原因"><a href="#产生原因" class="headerlink" title="产生原因"></a>产生原因</h3><p>Scrapy不同版本间不兼容所致，我的本机是Ubuntu16.04，安装Scrapy比较久远了，是1.0.x版本，在这个版本下，跟极客学院的课程同步，settings.py文件中配置ITEM_PIPELINES的时候做如下配置：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ITEM_PIPELINES = [&#x27;yourspider.pipelines.yourspiderPipeline&#x27;]</span><br></pre></td></tr></table></figure>
@@ -93,6 +96,7 @@
 <h3 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h3><p>参考Stackoverflow<a target="_blank" rel="noopener" href="http://stackoverflow.com/questions/37442907/scrapy-attributeerror-list-object-has-no-attribute-iteritems">此贴</a></p>
 <h3 id="Ubuntu下Scrapy1-1-x版本下载"><a href="#Ubuntu下Scrapy1-1-x版本下载" class="headerlink" title="Ubuntu下Scrapy1.1.x版本下载"></a>Ubuntu下Scrapy1.1.x版本下载</h3><p><a target="_blank" rel="noopener" href="http://kongtianyi.cn/2016/08/25/python/Ubuntu16.04%E5%AE%89%E8%A3%85Scrapy%E5%91%BD%E4%BB%A4/">点此进入</a></p>
 </div>
+  </div>
   <footer class="post-end">
     <div class="post-actions">
       <div class="hashtags">

@@ -61,7 +61,8 @@
       </button>
     </div>
   </header>
-  <main id="content"><article class="reading inner" data-section="技术">
+  <main id="content">
+<article class="reading inner" data-section="技术">
   <header class="post-heading">
     <div>
       <h1>Linux之旅（二）——Ubuntu下网络奇慢无比的解决方案</h1>
@@ -82,11 +83,14 @@
       <ol class="toc"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%83%8C%E6%99%AF"><span class="toc-text">背景</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%A7%A3%E5%86%B3%E5%8A%9E%E6%B3%95"><span class="toc-text">解决办法</span></a></li></ol>
     </details>
   
-  <div class="prose"><h4 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h4><p>今天在物理机上装Ubuntu，装好后发现联网后网络非常非常慢，连百度都打不开，以下解决方法<br>转自<a target="_blank" rel="noopener" href="http://blog.csdn.net/kingstar158/article/details/7861023">Ubuntu下解决网络很慢的问题</a></p>
+  <div class="post-body">
+    
+    <div class="prose"><h4 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h4><p>今天在物理机上装Ubuntu，装好后发现联网后网络非常非常慢，连百度都打不开，以下解决方法<br>转自<a target="_blank" rel="noopener" href="http://blog.csdn.net/kingstar158/article/details/7861023">Ubuntu下解决网络很慢的问题</a></p>
 <p>我的系统版本是Ubuntu16.04</p>
 <h4 id="解决办法"><a href="#解决办法" class="headerlink" title="解决办法"></a>解决办法</h4><p>这其实是一个很郁闷的问题，在win 7系统下网络完全正常，可是在ubuntu下慢的和蜗牛一样….<br>郁闷，是因为由于网速慢的原因，让我以为工作中程序的问题，花费了一周的时间去修改程序和调查优化的方法，可是最终还是如此，最后在别的机器上测试，发现并无次问题.<br>系统：ubuntu 11.04<br>存在的可能问题：系统使用的r8169驱动并不能很好地支持主板上的Realtek 8111&#x2F;8168网卡。<br>解决方法：<br>首先在Realtek官网下载最新的网卡驱动：<a target="_blank" rel="noopener" href="http://www.realtek.com.tw/downloads/downloadsView.aspx?Langid=3&PNid=13&PFid=5&Level=5&Conn=4&DownTypeID=3&GetDown=false#2">http://www.realtek.com.tw/downloads/downloadsView.aspx?Langid=3&amp;PNid=13&amp;PFid=5&amp;Level=5&amp;Conn=4&amp;DownTypeID=3&amp;GetDown=false#2</a><br>当前的版本是8.032.00，下载下来的文件名是“r8168-8.032.00.tar.bz2”；<br>Ctrl+Shift+T组合键打开终端，执行“lsmod | grep r8169”命令，查看输出，确认当前系统使用的是r8169驱动；<br>然后执行”sudo rmmod r8169”去除该模块。<br>进入解压缩之后的文件夹，运行“sudo .&#x2F;autorun.sh”命令安装驱动。<br>执行“sudo gedit &#x2F;etc&#x2F;modprobe.d&#x2F;blacklist.conf”，在文件的末尾处加入一行文字“blacklist r8169”，防止系统再次载入r8169驱动。保存文件并退出编辑器。<br>执行“lsmod | grep r8168”，查看输出，确保r8168驱动已经成功地装上了。<br>最后执行“sudo update-initramfs -u”，更新initramfs镜像。</p>
 <p>执行完上述步骤，网络问题就应该解决了；网络上说什么改变dns之类的基本没有什么用途…</p>
 </div>
+  </div>
   <footer class="post-end">
     <div class="post-actions">
       <div class="hashtags">

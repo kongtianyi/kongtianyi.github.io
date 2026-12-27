@@ -61,7 +61,8 @@
       </button>
     </div>
   </header>
-  <main id="content"><article class="reading inner" data-section="技术">
+  <main id="content">
+<article class="reading inner" data-section="技术">
   <header class="post-heading">
     <div>
       <h1>Scrapy匹配xpath时tbody标签的问题</h1>
@@ -82,7 +83,9 @@
       <ol class="toc"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%97%AE%E9%A2%98%E6%8F%8F%E8%BF%B0"><span class="toc-text">问题描述</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%97%AE%E9%A2%98%E5%88%86%E6%9E%90"><span class="toc-text">问题分析</span></a></li></ol>
     </details>
   
-  <div class="prose"><h4 id="问题描述"><a href="#问题描述" class="headerlink" title="问题描述"></a>问题描述</h4><p>今天学习Scrapy的使用，在用xpath匹配元素的时候，发现老是出错，后来发现是<code>&lt;tbody&gt;</code>标签上有文章。</p>
+  <div class="post-body">
+    
+    <div class="prose"><h4 id="问题描述"><a href="#问题描述" class="headerlink" title="问题描述"></a>问题描述</h4><p>今天学习Scrapy的使用，在用xpath匹配元素的时候，发现老是出错，后来发现是<code>&lt;tbody&gt;</code>标签上有文章。</p>
 <h4 id="问题分析"><a href="#问题分析" class="headerlink" title="问题分析"></a>问题分析</h4><p>我使用Chrome的元素审查和查看网页源代码对网页进行分析，得出xpath，但是Chrome会对网页源码进行加工，在<code>&lt;table&gt;</code>标签中，如果源码中没有写<code>&lt;tbody&gt;</code>标签，在元素审查和查看网页源代码中还是会将<code>&lt;tbody&gt;</code>强行添加上。</p>
 <p>当然，若源代码中没有<code>&lt;tbody&gt;</code>，而我们信任Chrome而把它添进xpath的话，是不会匹配出想要的结果的。</p>
 <p>我们可以通过</p>
@@ -90,6 +93,7 @@
 
 <p>对源代码进行检查，确定有没有<code>&lt;tbody&gt;</code>标签后，再得出xpath。</p>
 </div>
+  </div>
   <footer class="post-end">
     <div class="post-actions">
       <div class="hashtags">

@@ -61,7 +61,8 @@
       </button>
     </div>
   </header>
-  <main id="content"><article class="reading inner" data-section="技术">
+  <main id="content">
+<article class="reading inner" data-section="技术">
   <header class="post-heading">
     <div>
       <h1>双端上传github</h1>
@@ -82,11 +83,14 @@
       <ol class="toc"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%83%8C%E6%99%AF%EF%BC%9A"><span class="toc-text">背景：</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%A7%A3%E5%86%B3%EF%BC%9A"><span class="toc-text">解决：</span></a></li></ol>
     </details>
   
-  <div class="prose"><h4 id="背景："><a href="#背景：" class="headerlink" title="背景："></a>背景：</h4><p>因为实验室里给配了电脑，所以终于不用背着电脑穿梭于实验室和寝室了，但是项目工程的更改就需要用github来管理。<br>在管理过程中发现不能更新mast分支的情况，报错信息是：</p>
+  <div class="post-body">
+    
+    <div class="prose"><h4 id="背景："><a href="#背景：" class="headerlink" title="背景："></a>背景：</h4><p>因为实验室里给配了电脑，所以终于不用背着电脑穿梭于实验室和寝室了，但是项目工程的更改就需要用github来管理。<br>在管理过程中发现不能更新mast分支的情况，报错信息是：</p>
 <p>error: 无法推送一些引用到  ‘<a target="_blank" rel="noopener" href="https://github.com/yourname/youname.github.io.git'%EF%BC%8C">https://github.com/yourname/youname.github.io.git&#39;，</a></p>
 <p>以下解决方法转自<a target="_blank" rel="noopener" href="http://blog.sina.com.cn/s/blog_677966330102vlfk.html">pelican error: 无法推送一些引用到 提示：一个版本库已向该引用进行了推送。</a></p>
 <h4 id="解决："><a href="#解决：" class="headerlink" title="解决："></a>解决：</h4><p>git push -u origin +master​</p>
 </div>
+  </div>
   <footer class="post-end">
     <div class="post-actions">
       <div class="hashtags">

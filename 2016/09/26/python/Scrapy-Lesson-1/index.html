@@ -61,7 +61,8 @@
       </button>
     </div>
   </header>
-  <main id="content"><article class="reading inner" data-section="技术">
+  <main id="content">
+<article class="reading inner" data-section="技术">
   <header class="post-heading">
     <div>
       <h1>Scrapy定向爬虫教程(一)——创建运行项目和基本介绍</h1>
@@ -82,7 +83,29 @@
       <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A3%B0%E6%98%8E"><span class="toc-text">声明</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-text">前言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83"><span class="toc-text">开发环境</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%8B%E7%BB%8D"><span class="toc-text">介绍</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Scrapy%E5%AE%89%E8%A3%85"><span class="toc-text">Scrapy安装</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%B0%E5%BB%BA%E9%A1%B9%E7%9B%AE"><span class="toc-text">新建项目</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A1%B9%E7%9B%AE%E7%BB%93%E6%9E%84"><span class="toc-text">项目结构</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#items-py"><span class="toc-text">items.py</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#settings-py"><span class="toc-text">settings.py</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#pipelines-py"><span class="toc-text">pipelines.py</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%88%AC%E8%99%AB%E5%91%A2%EF%BC%9F"><span class="toc-text">爬虫呢？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%88%AC%E8%99%AB"><span class="toc-text">爬虫</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%8F%E7%BB%93"><span class="toc-text">小结</span></a></li></ol>
     </details>
   
-  <div class="prose"><h2 id="声明"><a href="#声明" class="headerlink" title="声明"></a>声明</h2><p>本教程为原创教程，转载请注明出处<a target="_blank" rel="noopener" href="http://kongtianyi.cn/2016/09/26/python/Scrapy-Lesson-1/">http://kongtianyi.cn/2016/09/26/python/Scrapy-Lesson-1/</a></p>
+  <div class="post-body">
+    
+      <link rel="stylesheet" href="/plain/gallery.css">
+<dialog class="photo-viewer" aria-label="查看大图">
+  <header>
+    <output aria-live="polite"></output>
+    <button type="button" aria-label="关闭大图" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </header>
+  <img alt="">
+  <footer>
+    <button type="button" aria-label="上一张" data-step="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg>
+    </button>
+    <p></p>
+    <button type="button" aria-label="下一张" data-step="1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg>
+    </button>
+  </footer>
+</dialog>
+<script src="/plain/gallery.js" data-single defer></script>
+
+    
+    <div class="prose"><h2 id="声明"><a href="#声明" class="headerlink" title="声明"></a>声明</h2><p>本教程为原创教程，转载请注明出处<a target="_blank" rel="noopener" href="http://kongtianyi.cn/2016/09/26/python/Scrapy-Lesson-1/">http://kongtianyi.cn/2016/09/26/python/Scrapy-Lesson-1/</a></p>
 <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>目前网上的Scrapy中文教程比较少，而且大多教程使用的Scrapy版本较老，比如说这个<a target="_blank" rel="noopener" href="http://scrapy-chs.readthedocs.io/zh_CN/latest/index.html">Scrapy 0.25 文档</a>，如其名，上古时期的翻译文档(后注：这个文档在不断更新，现在已更至1.0版本，喜欢阅读文档学习的朋友可以移步)；再比如<a target="_blank" rel="noopener" href="http://www.jikexueyuan.com/course/1287.html">极客学院的视频教程</a>使用的是1.0.x版本，跟新版相比还是有出入(后注：当然喜欢视频的朋友可以移步)。这种情况使得新手入门Scrapy较为困难，而且各种掉坑。本人也是只刚入门的菜鸟，我希望能用菜鸟的语言给其他想要踏进Scrapy大门的小菜鸟指引一条道路。至少比我踩得坑少点吧^-^。</p>
 <h2 id="开发环境"><a href="#开发环境" class="headerlink" title="开发环境"></a>开发环境</h2><ul>
 <li>Ubuntu 16.04 </li>
@@ -143,6 +166,7 @@
 <p>此处的名字heartsong是与爬虫类中的<code>name</code>保持一致。<br><img src="/../../../../../image/spider/scrapy-4.png" alt="图四"><br>输出的信息还是比较多的，我就不截完了。<br>来到heartsong目录下看看有没有下载成功<br><img src="/../../../../../image/spider/scrapy-5.png" alt="图五"><br>双击点开看看<br><img src="/../../../../../image/spider/scrapy-6.png" alt="图六"><br>发现很OK。</p>
 <h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><p>本部分介绍了Scrapy的下载，创建项目，基本文件，运行程序这一部分入门知识，在下一个部分中，我们将学习如何使用Selector选择器在网页中提取我们想要的内容。</p>
 </div>
+  </div>
   <footer class="post-end">
     <div class="post-actions">
       <div class="hashtags">

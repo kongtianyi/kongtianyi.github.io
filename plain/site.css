@@ -248,7 +248,7 @@ svg:not(.symbols,.desk-art) { width: 20px; height: 20px; fill: none; stroke: cur
 .prose a:hover, .credit a:hover { color: var(--link); }
 .prose img, .prose video, .prose iframe { max-width: 100%; }
 .prose img { display: block; margin: 1em auto; height: auto; }
-.prose hr { border: 0; width: 60px; height: 1px; background: var(--rule); margin: 2.5em auto; }
+.prose hr { width: 100%; border: 0; border-top: 1px solid var(--rule); margin: 2.2em 0; }
 .prose blockquote { border-left: 2px solid var(--link); color: var(--muted); margin-inline: 0; padding-left: 1.25em; }
 .prose > table { display: block; overflow-x: auto; border-collapse: collapse; }
 .prose > table :is(th,td) { padding: 8px 15px; border: 1px solid var(--rule); }

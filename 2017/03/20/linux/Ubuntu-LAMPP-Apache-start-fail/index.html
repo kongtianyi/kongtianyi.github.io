@@ -61,7 +61,8 @@
       </button>
     </div>
   </header>
-  <main id="content"><article class="reading inner" data-section="技术">
+  <main id="content">
+<article class="reading inner" data-section="技术">
   <header class="post-heading">
     <div>
       <h1>Ubuntu LAMPP Apache启动失败的解决方案</h1>
@@ -77,7 +78,9 @@
   </header>
   
   
-  <div class="prose"><p>今天在Ubuntu16.04上装XAMPP（LAMPP），装完以后发现apache死活启动不起来，虽然我已经改了默认访问端口和SSL端口，然而并不能解决问题。而且在图形界面里还没有报错信息，于是用命令行启动，看到提示：</p>
+  <div class="post-body">
+    
+    <div class="prose"><p>今天在Ubuntu16.04上装XAMPP（LAMPP），装完以后发现apache死活启动不起来，虽然我已经改了默认访问端口和SSL端口，然而并不能解决问题。而且在图形界面里还没有报错信息，于是用命令行启动，看到提示：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">XAMPP: Another web server with SSL is already running.</span><br></pre></td></tr></table></figure>
 
 <p>根据这句关键词搜到linux吧的<a target="_blank" rel="noopener" href="http://tieba.baidu.com/p/3270788134">一个坟贴</a>，才拉我上了坑。</p>
@@ -97,6 +100,7 @@
 <p>把其中的<code>80</code>或是<code>443</code>更改成你在上边两个配置文件里一致的值，保存退出。</p>
 <p>重启lampp，大功告成。</p>
 </div>
+  </div>
   <footer class="post-end">
     <div class="post-actions">
       <div class="hashtags">

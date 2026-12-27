@@ -61,7 +61,8 @@
       </button>
     </div>
   </header>
-  <main id="content"><article class="reading inner" data-section="技术">
+  <main id="content">
+<article class="reading inner" data-section="技术">
   <header class="post-heading">
     <div>
       <h1>基于Redis的布隆过滤器的实现</h1>
@@ -82,7 +83,9 @@
       <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E9%A1%B9%E7%9B%AE%E7%AE%80%E4%BB%8B"><span class="toc-text">项目简介</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%B8%83%E9%9A%86%E8%BF%87%E6%BB%A4%E5%99%A8"><span class="toc-text">布隆过滤器</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%93%88%E5%B8%8C%E5%87%BD%E6%95%B0"><span class="toc-text">哈希函数</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%BB%BA%E7%AB%8B%E5%9C%A8Redis%E4%B8%8A%E7%9A%84%E5%B8%83%E9%9A%86%E8%BF%87%E6%BB%A4%E5%99%A8"><span class="toc-text">建立在Redis上的布隆过滤器</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#Reids%E4%B9%8BBitmap"><span class="toc-text">Reids之Bitmap</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%95%B4%E5%90%88%E8%BF%9BScrapy"><span class="toc-text">整合进Scrapy</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E9%AA%8C%E8%AF%81"><span class="toc-text">验证</span></a></li></ol>
     </details>
   
-  <div class="prose"><h1 id="项目简介"><a href="#项目简介" class="headerlink" title="项目简介"></a>项目简介</h1><p>包含一个基于Redis的布隆过滤器的实现，以及应用到Scrapy中的Demo。</p>
+  <div class="post-body">
+    
+    <div class="prose"><h1 id="项目简介"><a href="#项目简介" class="headerlink" title="项目简介"></a>项目简介</h1><p>包含一个基于Redis的布隆过滤器的实现，以及应用到Scrapy中的Demo。</p>
 <p>地址：<a target="_blank" rel="noopener" href="https://github.com/kongtianyi/BloomFilterRedis">BloomFilterRedis</a></p>
 <span id="more"></span>
 <hr>
@@ -112,6 +115,7 @@
 <p>在起初测试时发现<code>filted.txt</code>中记录的过滤掉的url中百分之九十九都不在mongoDB内，注意到已过滤掉约1万条url，而mongoDB中仅有300条，<br>使用<code>bitcount key</code>命令查看redis中的bitmap中的值为1的位的个数，发现有约10万。而mongoDB中的300条数据至多置位300*8&#x3D;2400位，显<br>然哪里出了问题。经分析，这是因为大量经过过滤器的请求尚存在于scrapy的请求队列中，未被发出，所以mongoDB里也不会有相应记录。</p>
 <p>所以为了验证布隆过滤器的可靠性，在过滤器过滤前将所有的url都存入<code>allurl.txt</code>文件，等文件内url达到一定规模后，与<code>filted.txt</code>进行<br>相应处理——编写脚本计算误报率。经验证，在对百度百科约70万条url进行处理后，过滤约40万条，误判量为0。此验证规模甚小，但笔者近期无具体大<br>规模去重需求，欢迎有需求或有兴趣的同仁使用并反馈。</p>
 </div>
+  </div>
   <footer class="post-end">
     <div class="post-actions">
       <div class="hashtags">

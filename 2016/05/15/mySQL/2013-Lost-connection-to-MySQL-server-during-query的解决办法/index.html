@@ -61,7 +61,8 @@
       </button>
     </div>
   </header>
-  <main id="content"><article class="reading inner" data-section="技术">
+  <main id="content">
+<article class="reading inner" data-section="技术">
   <header class="post-heading">
     <div>
       <h1>2013: Lost connection to MySQL server during query的解决办法</h1>
@@ -82,7 +83,9 @@
       <ol class="toc"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BF%AE%E6%94%B9%E9%85%8D%E7%BD%AE"><span class="toc-text">修改配置</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%B8%8D%E4%BF%AE%E6%94%B9"><span class="toc-text">不修改</span></a></li></ol>
     </details>
   
-  <div class="prose"><h4 id="修改配置"><a href="#修改配置" class="headerlink" title="修改配置"></a>修改配置</h4><p>MySQL有一个默认的配置叫做max_allowed_packet，它的默认值是1M，</p>
+  <div class="post-body">
+    
+    <div class="prose"><h4 id="修改配置"><a href="#修改配置" class="headerlink" title="修改配置"></a>修改配置</h4><p>MySQL有一个默认的配置叫做max_allowed_packet，它的默认值是1M，</p>
 <p>当我们导入的SQL文件超过1M，就会出现题目中所说的</p>
 <p>[Err] 2013 - Lost connection to MySQL server during query，</p>
 <p>所以要导入大型的SQL文件时，要对上述参数进行配置。</p>
@@ -92,6 +95,7 @@
 <h4 id="不修改"><a href="#不修改" class="headerlink" title="不修改"></a>不修改</h4><p>如果不配置的话，实测Navicat for MySQL会出现上述问题，</p>
 <p>而MySQL Workbench不会。</p>
 </div>
+  </div>
   <footer class="post-end">
     <div class="post-actions">
       <div class="hashtags">

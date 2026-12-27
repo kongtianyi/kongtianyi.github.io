@@ -61,7 +61,8 @@
       </button>
     </div>
   </header>
-  <main id="content"><article class="reading inner" data-section="技术">
+  <main id="content">
+<article class="reading inner" data-section="技术">
   <header class="post-heading">
     <div>
       <h1>Python保存json文件并格式化</h1>
@@ -82,7 +83,9 @@
       <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E8%83%8C%E6%99%AF"><span class="toc-text">背景</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#json-dump"><span class="toc-text">json.dump()</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E9%80%92%E5%BD%92%E5%AE%9E%E7%8E%B0"><span class="toc-text">递归实现</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%90%8E%E8%AE%B0"><span class="toc-text">后记</span></a></li></ol>
     </details>
   
-  <div class="prose"><h1 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h1><p>最近自己搞些小东西，需要用json文件存储些文件属性什么的，但是发现用<code>json</code>包里的<code>json.dump()</code>方法存json文件的效果好丑……（其实是没仔细看方法）, 于是上网找了一份格式化json文件的代码，效果挺不错，用了递归的思想，学习了一波并找到了其中一点小bug。然后，发现其实<code>json.dump()</code>方法其实只需要设置一个参数就达到格式化的效果了……</p>
+  <div class="post-body">
+    
+    <div class="prose"><h1 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h1><p>最近自己搞些小东西，需要用json文件存储些文件属性什么的，但是发现用<code>json</code>包里的<code>json.dump()</code>方法存json文件的效果好丑……（其实是没仔细看方法）, 于是上网找了一份格式化json文件的代码，效果挺不错，用了递归的思想，学习了一波并找到了其中一点小bug。然后，发现其实<code>json.dump()</code>方法其实只需要设置一个参数就达到格式化的效果了……</p>
 <span id="more"></span>
 
 <p>下面介绍一下<code>json.dump()</code>和我<a target="_blank" rel="noopener" href="https://github.com/kongtianyi/cabbird/blob/master/recursive/json_formatter.py">修改后的那份代码</a>，附<a target="_blank" rel="noopener" href="https://github.com/xsank/cabbird/blob/master/recursive/json_formatter.py">原github地址</a>。</p>
@@ -121,6 +124,7 @@
 
 <h1 id="后记"><a href="#后记" class="headerlink" title="后记"></a>后记</h1><p>以后碰见问题不能这样焦躁了，先静下心来看看API吧，说不定答案就在里面。</p>
 </div>
+  </div>
   <footer class="post-end">
     <div class="post-actions">
       <div class="hashtags">

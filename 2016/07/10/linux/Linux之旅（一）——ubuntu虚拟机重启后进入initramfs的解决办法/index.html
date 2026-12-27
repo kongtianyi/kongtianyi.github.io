@@ -61,7 +61,8 @@
       </button>
     </div>
   </header>
-  <main id="content"><article class="reading inner" data-section="技术">
+  <main id="content">
+<article class="reading inner" data-section="技术">
   <header class="post-heading">
     <div>
       <h1>Linux之旅（一）——ubuntu虚拟机重启后进入initramfs的解决办法</h1>
@@ -82,7 +83,29 @@
       <ol class="toc"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%8E%AF%E5%A2%83"><span class="toc-text">环境</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%83%8C%E6%99%AF"><span class="toc-text">背景</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88"><span class="toc-text">解决方案</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%90%8E%E8%AE%B0"><span class="toc-text">后记</span></a></li></ol>
     </details>
   
-  <div class="prose"><h4 id="环境"><a href="#环境" class="headerlink" title="环境"></a>环境</h4><p>VMWare Workstation 12 PRO<br>Ubuntu-16.04-desktop-amd64</p>
+  <div class="post-body">
+    
+      <link rel="stylesheet" href="/plain/gallery.css">
+<dialog class="photo-viewer" aria-label="查看大图">
+  <header>
+    <output aria-live="polite"></output>
+    <button type="button" aria-label="关闭大图" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </header>
+  <img alt="">
+  <footer>
+    <button type="button" aria-label="上一张" data-step="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg>
+    </button>
+    <p></p>
+    <button type="button" aria-label="下一张" data-step="1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg>
+    </button>
+  </footer>
+</dialog>
+<script src="/plain/gallery.js" data-single defer></script>
+
+    
+    <div class="prose"><h4 id="环境"><a href="#环境" class="headerlink" title="环境"></a>环境</h4><p>VMWare Workstation 12 PRO<br>Ubuntu-16.04-desktop-amd64</p>
 <h4 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h4><p>用VMWare安装了Ubuntu之后，不用时都是让其处在挂载模式。昨天脑残在系统内重启了一下，发现卡在Ubuntu<br>下面四个点的那个界面，四个点一直跳，可是就是进不去系统，打了一把LOL回来看看还是没进去，于是乎用VMWare<br>强行重启，然后就进入了今天的主题，直接进入黑屏命令行了，如下图：<img src="/../../../../../image/ubuntu-fsck/1.png" alt="图一"></p>
 <h4 id="解决方案"><a href="#解决方案" class="headerlink" title="解决方案"></a>解决方案</h4><p>同学推荐我这个帖子<a target="_blank" rel="noopener" href="http://tieba.baidu.com/p/2910461207">引导异常导致无法正常开机</a>，感觉很有道理，但是并不能解决我的问题。</p>
 <p>于是找班里大神help，大神说文件系统损坏，根据上图的提示信息，大神给的解决方案如下：</p>
@@ -99,6 +122,7 @@
 <h4 id="后记"><a href="#后记" class="headerlink" title="后记"></a>后记</h4><p>如果你也由于误操作或者莫名奇妙的进入了initramfs模式而本方法无法解决，那么可以试试开头提到的那个帖子里的<br>解决办法。</p>
 <p>另外，虚拟机备份真的很重要啊！VMWare可通过虚拟机-&gt;快照-&gt;拍摄快照，进行备份。</p>
 </div>
+  </div>
   <footer class="post-end">
     <div class="post-actions">
       <div class="hashtags">

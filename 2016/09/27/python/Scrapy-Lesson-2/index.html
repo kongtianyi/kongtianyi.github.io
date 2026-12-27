@@ -61,7 +61,8 @@
       </button>
     </div>
   </header>
-  <main id="content"><article class="reading inner" data-section="技术">
+  <main id="content">
+<article class="reading inner" data-section="技术">
   <header class="post-heading">
     <div>
       <h1>Scrapy定向爬虫教程(二)——提取网页内容</h1>
@@ -82,7 +83,29 @@
       <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A3%B0%E6%98%8E"><span class="toc-text">声明</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E8%8A%82%E5%86%85%E5%AE%B9"><span class="toc-text">本节内容</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Selector%E9%80%89%E6%8B%A9%E5%99%A8"><span class="toc-text">Selector选择器</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#XPath"><span class="toc-text">XPath</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8Chrome%E5%88%86%E6%9E%90%E7%BD%91%E9%A1%B5"><span class="toc-text">使用Chrome分析网页</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%A3%E7%A0%81"><span class="toc-text">代码</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%BF%90%E8%A1%8C"><span class="toc-text">运行</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%8F%E7%BB%93"><span class="toc-text">小结</span></a></li></ol>
     </details>
   
-  <div class="prose"><h2 id="声明"><a href="#声明" class="headerlink" title="声明"></a>声明</h2><p>本教程为原创教程，转载请注明出处<a target="_blank" rel="noopener" href="http://kongtianyi.cn/2016/09/27/python/Scrapy-Lesson-2/">http://kongtianyi.cn/2016/09/26/python/Scrapy-Lesson-2/</a></p>
+  <div class="post-body">
+    
+      <link rel="stylesheet" href="/plain/gallery.css">
+<dialog class="photo-viewer" aria-label="查看大图">
+  <header>
+    <output aria-live="polite"></output>
+    <button type="button" aria-label="关闭大图" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </header>
+  <img alt="">
+  <footer>
+    <button type="button" aria-label="上一张" data-step="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg>
+    </button>
+    <p></p>
+    <button type="button" aria-label="下一张" data-step="1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg>
+    </button>
+  </footer>
+</dialog>
+<script src="/plain/gallery.js" data-single defer></script>
+
+    
+    <div class="prose"><h2 id="声明"><a href="#声明" class="headerlink" title="声明"></a>声明</h2><p>本教程为原创教程，转载请注明出处<a target="_blank" rel="noopener" href="http://kongtianyi.cn/2016/09/27/python/Scrapy-Lesson-2/">http://kongtianyi.cn/2016/09/26/python/Scrapy-Lesson-2/</a></p>
 <h2 id="本节内容"><a href="#本节内容" class="headerlink" title="本节内容"></a>本节内容</h2><p>在这一小结，我将介绍如何使用Scrapy通过Selector选择器从网页中提取出我们想要的内容，并将这些内容存放到本地文件。<br>我们的目标网页是<a target="_blank" rel="noopener" href="http://www.heartsong.top/forum.php?mod=viewthread&tid=8">http://www.heartsong.top/forum.php?mod=viewthread&amp;tid=8</a>,一个有七层楼的帖子。我们要获取到每一层楼的下列信息：</p>
 <ul>
 <li>所属主题帖的标题</li>
@@ -113,6 +136,7 @@
 <p>看一下输出的信息，没问题。<br><img src="/../../../../../image/spider/scrapy-7.png" alt="输出"><br>看一下生成的本地文件，也ok。<br><img src="/../../../../../image/spider/scrapy-8.png" alt="本地文件"><br><img src="/../../../../../image/spider/scrapy-9.png" alt="本地文件2"></p>
 <h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><p>本部分介绍了页面解析的方法，下一部分将会介绍Scrapy爬取多个网页，也是让咱的爬虫真正爬起来的一部分。结合这两节，你就能将我的论坛上的所有帖子都爬下来了。</p>
 </div>
+  </div>
   <footer class="post-end">
     <div class="post-actions">
       <div class="hashtags">
