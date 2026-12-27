@@ -180,6 +180,7 @@ svg:not(.symbols,.desk-art) { width: 20px; height: 20px; fill: none; stroke: cur
 [data-section="技术"] { --glyph: url("disk.svg"); }
 [data-section="音乐"] { --glyph: url("record.svg"); }
 [data-section="诗歌"] { --glyph: url("leaf.svg"); }
+[data-diary] { --glyph: url("diary.svg"); }
 .story {
   display: grid;
   grid-template-columns: 24px minmax(0,1fr) auto 108px;
